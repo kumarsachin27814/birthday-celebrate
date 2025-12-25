@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f9;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 500px;
+        margin: 30px auto;
+        background-color: #fff;
+        padding: 25px 30px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #555;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    .buttons {
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 8px 15px;
+        margin-right: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background-color: #007bff;
+        color: white;
+        font-size: 15px;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    #res {
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #e9ecef;
+        border-radius: 5px;
+        min-height: 30px;
+        white-space: pre-line; /* preserves line breaks */
+        color: #333;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+    <h1>Student Birthday Reminder</h1>
+    Student Name <input type="text" id="name">
+    Date of Birth <input type="date" id="dob">
+
+    <button type="button" onclick="addstudent()">Add Student</button>
+    <button type="button" onclick="checkbirthday()">Check Birthday</button>
+    <div id="res"></div>
+    
+    <script>
+     let students = []
+     function addstudent(){
+        let name = document.getElementById("name").value 
+        let dob = document.getElementById("dob").value
+        //alert("h22")
+        if(name==="" || dob===""){
+            alert("plz enter name both")
+            return
+        }
+        students.push({name:name,DOB:dob})
+        document.getElementById("res").innerText=name
+     }
+     function checkbirthday(){
+        let cdate = new Date()
+        let aajkamonth = cdate.getMonth()
+        let aajkadate = cdate.getDate()
+        let result = "";
+        for(let i=0;i<students.length;i++){
+           let dobDate = new Date(students[i].DOB)
+           if(dobDate.getDate() == aajkadate && dobDate.getMonth() == aajkamonth){
+            result += "Happy Birthday " + students[i].name + "\n"
+           }
+
+        }
+        if(result == ""){
+            result = "today no birthday"
+        }
+        document.getElementById("res").innerText=result
+        
+     }
+ 
+    </script>
+</body>
+</html>
